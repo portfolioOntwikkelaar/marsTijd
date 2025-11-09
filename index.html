@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mars Clock — Sol Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage" role="main" aria-labelledby="title">
+    <header class="topbar">
+      <h1 id="title">Mars Sol Clock</h1>
+      <div class="controls">
+        <label class="switch">
+          <input id="modeToggle" type="checkbox" checked />
+          <span class="track"></span>
+        </label>
+        <span class="hint" id="modeLabel">Mars time</span>
+      </div>
+    </header>
+
+    <section class="clock-wrap" aria-hidden="false">
+      <div class="ring" id="ring" aria-hidden="true"></div>
+
+      <div class="center">
+        <div class="planet-name" id="planetName">Mars</div>
+        <div class="time" id="timeDisplay" aria-live="polite">00:00:00</div>
+        <div class="date" id="dateDisplay">Sol 0 — Year 0</div>
+      </div>
+
+      <footer class="legend">
+        <small>Sol length: <span id="dayLengthLabel">24.66h</span> · Scale: <span id="scaleLabel">×1.00</span></small>
+      </footer>
+    </section>
+
+    <aside class="settings" aria-label="settings">
+      <div class="field">
+        <label for="dayLength">Sol length (hours)</label>
+        <input id="dayLength" type="range" min="20" max="30" step="0.1" value="24.66" />
+      </div>
+
+      <div class="field">
+        <label for="timeScale">Time acceleration</label>
+        <input id="timeScale" type="range" min="0.1" max="10" step="0.1" value="1" />
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
